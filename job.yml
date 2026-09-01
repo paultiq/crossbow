@@ -1,0 +1,30 @@
+!Job
+target: !Target
+  head: f8669c46606660b94a42d8cfba1a27da2ff1a476
+  email: paul@iqmo.com
+  branch: paularrow_oidccopy
+  remote: https://github.com/paultiq/arrow
+  github_repo: paultiq/arrow
+  version: 26.0.0.dev177
+  r_version: 25.0.1.100000177
+  no_rc_version: 26.0.0.dev177
+  no_rc_r_version: 25.0.1.100000177
+  no_rc_no_dev_version: 26.0.0
+  no_rc_semver_version: 26.0.0-dev177
+  no_rc_snapshot_version: 26.0.0-SNAPSHOT
+  so_version: '2600'
+tasks:
+  test-ubuntu-24.04-cpp: !Task
+    name: test-ubuntu-24.04-cpp
+    ci: github
+    template: docker-tests/github.linux.yml
+    artifacts: []
+    params:
+      env:
+        UBUNTU: 24.04
+      image: ubuntu-cpp
+
+    branch: build-30-github-test-ubuntu-24.04-cpp
+    commit: 5175f33978bb3c9c5fb7c6bb96fea2979ba8ce0c
+params: {}
+branch: build-30
