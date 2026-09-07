@@ -1,0 +1,33 @@
+!Job
+target: !Target
+  head: 369a75f944ca74df52d6bfb7ec083c62423470e8
+  email: paul@iqmo.com
+  branch: cp315_rc2
+  remote: https://github.com/paultiq/arrow
+  github_repo: paultiq/arrow
+  version: 26.0.0.dev217
+  r_version: 25.0.1.100000217
+  no_rc_version: 26.0.0.dev217
+  no_rc_r_version: 25.0.1.100000217
+  no_rc_no_dev_version: 26.0.0
+  no_rc_semver_version: 26.0.0-dev217
+  no_rc_snapshot_version: 26.0.0-SNAPSHOT
+  so_version: '2600'
+tasks:
+  wheel-manylinux-2-28-cp315-cp315-amd64: !Task
+    name: wheel-manylinux-2-28-cp315-cp315-amd64
+    ci: github
+    template: python-wheels/github.linux.yml
+    artifacts:
+    - pyarrow-26.0.0.dev217-cp315-cp315-manylinux_2_28_x86_64.whl
+    params:
+      arch: amd64
+      linux_wheel_kind: manylinux
+      linux_wheel_version: 2-28
+      python_abi_tag: cp315
+      python_version: '3.15'
+      wheel_platform_tag: manylinux_2_28_x86_64
+    branch: build-31-github-wheel-manylinux-2-28-cp315-cp315-amd64
+    commit: 72de42775a849ef39740ce9b48508ca0dd919268
+params: {}
+branch: build-31
